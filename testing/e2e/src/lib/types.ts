@@ -27,9 +27,11 @@ export type Feature =
   | 'summarize'
   | 'summarize-stream'
   | 'image-gen'
+  | 'image-to-image'
   | 'tts'
   | 'transcription'
   | 'video-gen'
+  | 'image-to-video'
 
 export const ALL_PROVIDERS: Provider[] = [
   'openai',
@@ -59,7 +61,9 @@ export const ALL_FEATURES: Feature[] = [
   'summarize',
   'summarize-stream',
   'image-gen',
+  'image-to-image',
   'tts',
   'transcription',
   'video-gen',
+  'image-to-video',
 ]

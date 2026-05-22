@@ -142,9 +142,19 @@ export const matrix: Record<Feature, Set<Provider>> = {
   ]),
   // Gemini excluded: aimock doesn't mock Gemini's Imagen predict endpoint format
   'image-gen': new Set(['openai', 'grok']),
+  // image-to-image (imageInputs on generateImage) routes adapters to wire
+  // endpoints aimock doesn't yet mock (OpenAI `/v1/images/edits`, Gemini
+  // multimodal `generateContent`, fal endpoint-specific input fields).
+  // Adapter-level mapping is covered by unit tests. Populate this set when
+  // aimock gains support for those endpoints.
+  'image-to-image': new Set([]),
   tts: new Set(['openai', 'grok']),
   transcription: new Set(['openai', 'grok']),
   'video-gen': new Set(['openai']),
+  // image-to-video (imageInputs on generateVideo) similarly depends on
+  // aimock mocking Sora's `input_reference` upload field. Populate when
+  // aimock support lands.
+  'image-to-video': new Set([]),
 }
 
 export function isSupported(provider: Provider, feature: Feature): boolean {
